@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap");
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #fdf6ec;
+  overflow-x: hidden;
+}
+
+.serif {
+  font-family: "DM Serif Display", serif;
+}
+
+.shake {
+  animation: shake 3s;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Falling text effect */
+.falling-text {
+  position: absolute;
+  top: -20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #a0522d;
+  opacity: 0.8;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+@keyframes fall {
+  from {
+    transform: translateY(-100px) rotate(-15deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(100vh) rotate(15deg);
+    opacity: 0.8;
+  }
+}
+
+/* Certificate design */
+.cert-border {
+  background: repeating-conic-gradient(
+    from 0deg,
+    #e8dcc6 0deg 15deg,
+    #fdf6ec 15deg 30deg
+  );
+  padding: 8px;
+  border-radius: 12px;
+}
+.cert-inner {
+  background: #fffdf9
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path fill="%23E8DCC6" fill-opacity="0.2" d="M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41z"/></svg>');
+  border: 2px solid #a0522d;
+  border-radius: 8px;
+}
+.watermark {
+  position: absolute;
+  font-size: 80px;
+  color: #e8dcc6;
+  opacity: 0.35;
+  transform: rotate(-30deg);
+  pointer-events: none;
+}

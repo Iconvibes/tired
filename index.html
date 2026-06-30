@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tired.com - Official Certificate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-4 relative">
+    <!-- Falling text container -->
+    <div
+      id="fallContainer"
+      class="fixed inset-0 pointer-events-none overflow-hidden pb-4"
+    ></div>
+
+    <div id="app" class="w-full max-w-lg z-10">
+      <!-- SCREEN 1: Gate 1 -->
+      <div id="gate1" class="text-center fade-in">
+        <h1 class="serif text-6xl md:text-7xl text-[#5C4033] mb-2">
+          tired.com
+        </h1>
+        <p class="text-[#7A5C4A] mb-8">Click if you are tired</p>
+        <button
+          id="btn1"
+          class="bg-[#5C4033] text-white px-10 py-4 rounded-2xl text-xl font-semibold shadow-lg hover:scale-105 transition"
+        >
+          Click if you are tired 😮‍💨
+        </button>
+      </div>
+
+      <!-- SCREEN 2: Gate 2 -->
+      <div id="gate2" class="hidden text-center fade-in">
+        <p class="serif text-4xl text-[#5C4033] mb-8">
+          Are you really tired? <br />
+          Or are you just being lazy?
+        </p>
+        <button
+          id="btn2"
+          class="bg-[#A0522D] text-white px-10 py-4 rounded-2xl text-xl font-semibold shadow-lg"
+        >
+          I'm tired
+        </button>
+      </div>
+
+      <!-- SCREEN 3: Gate 3 -->
+      <div id="gate3" class="hidden text-center fade-in">
+        <p class="serif text-4xl text-[#5C4033] mb-8">
+          Are you sure? <br />
+          Or did you just come here to have fun?
+        </p>
+        <div class="flex gap-4 justify-center">
+          <button
+            id="btn3_tired"
+            class="bg-[#5C4033] text-white px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            I'm tired
+          </button>
+          <button
+            id="btn3_fun"
+            class="bg-[#E8DCC6] text-[#5C4033] px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            I came to have fun
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 4: Quiz or Kickout -->
+      <div id="quizGate" class="hidden text-center fade-in">
+        <p class="serif text-3xl text-[#5C4033] mb-8">
+          Okay okay... let's see if what you are saying is true.<br />Do you
+          want to take a quiz to see how tired you are?
+        </p>
+        <div class="flex gap-4 justify-center">
+          <button
+            id="quizYes"
+            class="bg-[#5C4033] text-white px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            Yes
+          </button>
+          <button
+            id="quizNo"
+            class="bg-[#E8DCC6] text-[#5C4033] px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            No
+          </button>
+        </div>
+      </div>
+
+      <div id="kicked" class="hidden text-center fade-in">
+        <p class="serif text-4xl text-[#5C4033] mb-4">Told you. 😏</p>
+        <p class="text-[#7A5C4A] mb-8">You were not tired. See you later.</p>
+        <button
+          onclick="location.reload()"
+          class="bg-[#5C4033] text-white px-8 py-3 rounded-xl"
+        >
+          Refresh
+        </button>
+      </div>
+
+      <!-- SCREEN 5: Quiz -->
+      <div
+        id="quiz"
+        class="hidden bg-white p-6 md:p-8 rounded-3xl shadow-xl fade-in"
+      >
+        <!-- Progress Bar -->
+        <div class="w-full bg-[#E8DCC6] rounded-full h-2 mb-6">
+          <div
+            id="progressBar"
+            class="bg-[#A0522D] h-2 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+        <div id="questionBox"></div>
+        <div class="mt-4 text-right text-sm text-[#7A5C4A]">
+          <span id="qCount"></span>
+        </div>
+      </div>
+
+      <!-- SCREEN 6: Certificate -->
+      <div id="certScreen" class="hidden fade-in">
+        <div class="cert-border">
+          <div
+            id="certificate"
+            class="cert-inner p-8 rounded-lg shadow-2xl text-center relative overflow-hidden"
+          >
+            <div
+              class="watermark serif top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            >
+              TIRED
+            </div>
+            <p class="text-xs tracking-[4px] text-[#A0522D]">
+              OFFICIAL DOCUMENT
+            </p>
+            <h2 class="serif text-3xl text-[#5C4033] mt-2">
+              CERTIFICATE OF TIREDNESS
+            </h2>
+            <div class="w-24 h-px bg-[#A0522D] mx-auto my-3"></div>
+            <p class="text-sm text-[#7A5C4A] mt-1">This is to certify that</p>
+            <p
+              id="certName"
+              class="serif text-4xl my-3 text-[#3B2F2F] border-b-2 border-dotted border-[#E8DCC6] pb-1"
+            ></p>
+            <p class="text-[#7A5C4A]">is officially ranked as</p>
+            <p id="certLevel" class="serif text-5xl my-4 text-[#A0522D]"></p>
+            <p id="certReason" class="italic text-[#7A5C4A] mt-2"></p>
+            <p class="text-xs text-[#A08C7B] mt-6">
+              Issued by tired.com • Lagos, NG • 2026
+            </p>
+            <p class="text-[10px] text-[#A08C7B] mt-1">
+              Seal # <span id="certId"></span>
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-6">
+          <button
+            id="downloadBtn"
+            class="flex-1 bg-[#5C4033] text-white py-3 rounded-xl font-semibold hover:bg-[#4A3329]"
+          >
+            Download PNG
+          </button>
+          <button
+            id="restartBtn"
+            class="flex-1 bg-[#E8DCC6] text-[#5C4033] py-3 rounded-xl font-semibold hover:bg-[#DCCFB8]"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SFX -->
+    <audio
+      id="sighSfx"
+      src="https://cdn.freesound.org/previews/270/270402_5123851-lq.mp3"
+    ></audio>
+    <audio
+      id="mehSfx"
+      src="https://cdn.freesound.org/previews/612/612407_5674468-lq.mp3"
+    ></audio>
+
+    <script src="./index.js" defer></script>
+  </body>
+</html>
