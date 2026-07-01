@@ -100,6 +100,7 @@ const g1 = document.getElementById("gate1"),
 const quizGate = document.getElementById("quizGate"),
   kicked = document.getElementById("kicked");
 const quiz = document.getElementById("quiz"),
+  questionBox = document.getElementById("questionBox"),
   certScreen = document.getElementById("certScreen");
 const sighSfx = document.getElementById("sighSfx"),
   mehSfx = document.getElementById("mehSfx");
@@ -160,11 +161,27 @@ function dropTextRain(triggerText) {
 }
 
 function showQuestion() {
+  if (currentQ < 0) {
+    currentQ = 0;
+  }
+  if (currentQ >= questions.length) {
+    currentQ = questions.length - 1;
+  }
+
   const q = questions[currentQ];
   document.getElementById("progressBar").style.width =
     `${(currentQ / questions.length) * 100}%`;
   document.getElementById("qCount").textContent =
     `Question ${currentQ + 1} of ${questions.length}`;
+
+  if (!q) {
+    questionBox.innerHTML = `
+      <p class="text-center text-sm text-[#7A5C4A]">
+        Oops, something went wrong with the quiz. Please refresh and try again.
+      </p>
+    `;
+    return;
+  }
 
   if (q.isName) {
     questionBox.innerHTML = `
@@ -193,6 +210,9 @@ function showQuestion() {
 
 window.answer = (points) => {
   playSfx();
+  if (currentQ >= questions.length - 1) {
+    return;
+  }
   score += points;
   currentQ++;
   showQuestion();
@@ -211,6 +231,7 @@ function showCertificate() {
   certScreen.classList.remove("hidden");
   const level =
     levels.find((l) => score >= l.min && score <= l.max) || levels[2];
+  console.log("showCertificate:", { userName, score, level });
   document.getElementById("certName").textContent = userName;
   document.getElementById("certLevel").textContent = level.title;
   document.getElementById("certReason").textContent = `"${level.line}"`;
@@ -223,12 +244,17 @@ document.getElementById("downloadBtn").onclick = () => {
   html2canvas(document.getElementById("certificate"), {
     scale: 2,
     backgroundColor: "#fffdf9",
-  }).then((canvas) => {
-    const link = document.createElement("a");
-    link.download = `${userName.replace(/\s+/g, "_")}_Tired_Certificate.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  });
+  })
+    .then((canvas) => {
+      const link = document.createElement("a");
+      link.download = `${userName.replace(/\s+/g, "_")}_Tired_Certificate.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    })
+    .catch((error) => {
+      console.error("html2canvas failed:", error);
+      alert("Unable to generate the certificate image. Please try again.");
+    });
 };
 
 document.getElementById("restartBtn").onclick = () => location.reload();

@@ -2,8 +2,13 @@
 
 body {
   font-family: "Inter", sans-serif;
-  background: #fdf6ec;
+  background: linear-gradient(180deg, #f8f3e8 0%, #fdf6ec 55%, #f8f3e8 100%);
   overflow-x: hidden;
+  color: #3b2f2f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  touch-action: manipulation;
 }
 
 .serif {
@@ -27,12 +32,12 @@ body {
 }
 
 .fade-in {
-  animation: fadeIn 1s ease-in;
+  animation: fadeIn 0.9s ease-in;
 }
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -40,26 +45,96 @@ body {
   }
 }
 
+button:focus-visible {
+  outline: 3px solid rgba(160, 82, 45, 0.4);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(248, 244, 238, 0.55);
+}
+
+.floating-card {
+  animation: floatCard 8s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+  #app {
+    padding: 0 0 16px;
+  }
+  .serif {
+    font-size: 1rem;
+  }
+  #controlBar {
+    gap: 0.75rem;
+  }
+  button {
+    min-height: 48px;
+  }
+  .cert-inner {
+    padding: 1.5rem;
+  }
+  .text-6xl {
+    font-size: 3rem;
+  }
+  .text-4xl {
+    font-size: 2.25rem;
+  }
+}
+
+.built-by-footer {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  z-index: 30;
+  font-size: 0.8rem;
+  color: #7a5c4a;
+  background: rgba(253, 246, 236, 0.9);
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 82, 45, 0.15);
+  box-shadow: 0 6px 20px rgba(107, 80, 58, 0.08);
+}
+.built-by-footer a {
+  color: #5c4033;
+  text-decoration: none;
+  font-weight: 700;
+}
+.built-by-footer a:hover,
+.built-by-footer a:focus-visible {
+  text-decoration: underline;
+}
+
 /* Falling text effect */
 .falling-text {
   position: absolute;
   top: -20px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  color: #a0522d;
-  opacity: 0.8;
+  color: rgba(160, 82, 45, 0.8);
+  opacity: 0.75;
   animation: fall linear forwards;
   pointer-events: none;
   z-index: 20;
+  will-change: transform, opacity;
 }
 @keyframes fall {
   from {
-    transform: translateY(-100px) rotate(-15deg);
+    transform: translateY(-100px) rotate(-3deg);
     opacity: 0;
   }
   to {
-    transform: translateY(100vh) rotate(15deg);
-    opacity: 0.8;
+    transform: translateY(100vh) rotate(3deg);
+    opacity: 0.75;
   }
 }
 

@@ -3,9 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tired.com - Official Certificate</title>
+    <title>Tired.com – Official Tiredness Certificate, Chill Break & Fun Quiz</title>
+    <meta name="description" content="Tired.com is a playful mobile-first tiredness test and chill break experience. Take a quiz, collect a funny official certificate, or relax with a calming breathing pause." />
+    <meta name="keywords" content="tiredness quiz, chill break, relaxation app, fun certificate, tired certificate, Lagos mood, calm breathing, mobile game" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.ferdinardashonibare.com" />
+    <meta property="og:title" content="Tired.com – Official Tiredness Certificate, Chill Break & Fun Quiz" />
+    <meta property="og:description" content="Play the tiredness quiz, get a playful certificate, and enjoy a calm chill mode designed for mobile users." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.ferdinardashonibare.com" />
+    <meta name="theme-color" content="#f8f3e8" />
+    <link rel="alternate" media="only screen and (max-width: 640px)" href="https://www.ferdinardashonibare.com/mobile-sitemap.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tired.com – Official Tiredness Certificate, Chill Break & Fun Quiz" />
+    <meta name="twitter:description" content="Play the tiredness quiz, get a playful certificate, and enjoy a calm chill mode designed for mobile users." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "https://www.ferdinardashonibare.com",
+        "name": "Tired.com",
+        "description": "A fun mobile-first tiredness quiz with a playful certificate and chill break mode.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Codeferd Digital",
+          "url": "https://www.ferdinardashonibare.com"
+        }
+      }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body class="min-h-screen flex items-center justify-center p-4 relative">
@@ -15,13 +42,20 @@
       class="fixed inset-0 pointer-events-none overflow-hidden pb-4"
     ></div>
 
-    <div id="app" class="w-full max-w-lg z-10">
+    <main id="app" class="w-full max-w-lg z-10" role="main">
+      <div id="controlBar" class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 text-sm text-[#7A5C4A]">
+        <button id="muteButton" aria-pressed="true" class="bg-[#E8DCC6] text-[#5C4033] px-4 py-2 rounded-2xl font-semibold transition hover:bg-[#DCCFB8]">
+          🔊 Sound On
+        </button>
+        <div class="text-center sm:text-right" title="Back navigation available">◀</div>
+      </div>
       <!-- SCREEN 1: Gate 1 -->
       <div id="gate1" class="text-center fade-in">
         <h1 class="serif text-6xl md:text-7xl text-[#5C4033] mb-2">
           tired.com
         </h1>
-        <p class="text-[#7A5C4A] mb-8">Click if you are tired</p>
+        <p class="text-[#7A5C4A] mb-8 leading-8">Tap in if your brain needs a break.</p>
+        <h2 class="sr-only">Welcome to the tiredness quiz and chill break experience</h2>
         <button
           id="btn1"
           class="bg-[#5C4033] text-white px-10 py-4 rounded-2xl text-xl font-semibold shadow-lg hover:scale-105 transition"
@@ -32,25 +66,34 @@
 
       <!-- SCREEN 2: Gate 2 -->
       <div id="gate2" class="hidden text-center fade-in">
-        <p class="serif text-4xl text-[#5C4033] mb-8">
-          Are you really tired? <br />
-          Or are you just being lazy?
-        </p>
+        <h2 class="serif text-4xl text-[#5C4033] mb-8 leading-tight">
+          Really tired? <br />
+          Or just in low-power mode?
+        </h2>
         <button
           id="btn2"
           class="bg-[#A0522D] text-white px-10 py-4 rounded-2xl text-xl font-semibold shadow-lg"
         >
           I'm tired
         </button>
+        <button
+          id="backToGate1"
+          aria-label="Back"
+          title="Back"
+          class="mt-4 bg-[#F5EEE7] text-[#5C4033] px-6 py-3 rounded-2xl text-base font-semibold border border-[#E8DCC6]"
+        >
+          ←
+        </button>
       </div>
 
       <!-- SCREEN 3: Gate 3 -->
       <div id="gate3" class="hidden text-center fade-in">
-        <p class="serif text-4xl text-[#5C4033] mb-8">
-          Are you sure? <br />
-          Or did you just come here to have fun?
-        </p>
-        <div class="flex gap-4 justify-center">
+        <h2 class="serif text-4xl text-[#5C4033] mb-8 leading-tight">
+          Almost there. <br />
+          Want a calm pause instead?
+        </h2>
+        <p class="text-sm text-[#7A5C4A] mt-2">The chill break helps if you want something lighter.</p>
+        <div class="flex flex-col md:flex-row gap-4 justify-center">
           <button
             id="btn3_tired"
             class="bg-[#5C4033] text-white px-8 py-4 rounded-2xl text-lg font-semibold"
@@ -59,51 +102,128 @@
           </button>
           <button
             id="btn3_fun"
-            class="bg-[#E8DCC6] text-[#5C4033] px-8 py-4 rounded-2xl text-lg font-semibold"
+            class="bg-[#D9B38C] text-[#3B2F2F] px-8 py-4 rounded-2xl text-lg font-semibold border-2 border-[#A0522D]"
           >
-            I came to have fun
+            Take a chill break
           </button>
         </div>
+        <button
+          id="backToGate2"
+          aria-label="Back"
+          title="Back"
+          class="mt-6 bg-[#F5EEE7] text-[#5C4033] px-6 py-3 rounded-2xl text-base font-semibold border border-[#E8DCC6]"
+        >
+          ←
+        </button>
       </div>
 
       <!-- SCREEN 4: Quiz or Kickout -->
       <div id="quizGate" class="hidden text-center fade-in">
-        <p class="serif text-3xl text-[#5C4033] mb-8">
-          Okay okay... let's see if what you are saying is true.<br />Do you
-          want to take a quiz to see how tired you are?
-        </p>
-        <div class="flex gap-4 justify-center">
+        <h2 class="serif text-3xl text-[#5C4033] mb-8">
+          Let’s see how tired you really are.<br />Take the quick quiz or choose calm mode.
+        </h2>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             id="quizYes"
             class="bg-[#5C4033] text-white px-8 py-4 rounded-2xl text-lg font-semibold"
           >
-            Yes
+            Take the quiz
           </button>
           <button
             id="quizNo"
             class="bg-[#E8DCC6] text-[#5C4033] px-8 py-4 rounded-2xl text-lg font-semibold"
           >
-            No
+            Not now
           </button>
+        </div>
+        <button
+          id="backToGate3_fromQuizGate"
+          aria-label="Back"
+          title="Back"
+          class="mt-6 bg-[#F5EEE7] text-[#5C4033] px-6 py-3 rounded-2xl text-base font-semibold border border-[#E8DCC6]"
+        >
+          ←
+        </button>
+        <p class="text-sm text-[#7A5C4A] mt-4">
+          You can always take the calm break instead.
+        </p>
+      </div>
+
+      <div id="chillScreen" class="hidden bg-white p-6 md:p-8 rounded-3xl shadow-xl fade-in floating-card text-center">
+        <h2 class="serif text-3xl text-[#5C4033] mb-6">
+          Chill mode activated.
+        </h2>
+        <p class="text-[#7A5C4A] mb-6 leading-7">
+          Take a slow breath, let the roast lines melt away, and enjoy a gentle recharge.
+        </p>
+        <div class="space-y-4">
+          <button
+            id="startBreathing"
+            class="w-full bg-[#5C4033] text-white px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            Start breathing
+          </button>
+          <div class="bg-[#F5EEE7] p-4 rounded-3xl border border-[#E8DCC6] text-left">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-[#5C4033]">Energy meter</span>
+              <span id="energyText" class="text-sm text-[#7A5C4A]">Charge 0%</span>
+            </div>
+            <div class="h-3 bg-[#E8DCC6] rounded-full overflow-hidden">
+              <div id="energyMeter" class="h-full bg-[#A0522D] w-0 transition-all duration-500"></div>
+            </div>
+            <button
+              id="rechargeBtn"
+              class="mt-4 w-full bg-[#A0522D] text-white px-6 py-3 rounded-2xl text-base font-semibold"
+            >
+              Recharge energy
+            </button>
+          </div>
+          <button
+            id="backToGate3_fromChill"
+            aria-label="Back"
+            title="Back"
+            class="w-full bg-[#F5EEE7] text-[#5C4033] px-6 py-4 rounded-2xl text-lg font-semibold border border-[#E8DCC6]"
+          >
+            ←
+          </button>
+          <button
+            id="backToQuiz"
+            class="w-full bg-[#E8DCC6] text-[#5C4033] px-8 py-4 rounded-2xl text-lg font-semibold"
+          >
+            Go back to quiz
+          </button>
+          <p id="breathingText" class="hidden text-xl text-[#3B2F2F] mt-4"></p>
         </div>
       </div>
 
       <div id="kicked" class="hidden text-center fade-in">
-        <p class="serif text-4xl text-[#5C4033] mb-4">Told you. 😏</p>
+        <h2 class="serif text-4xl text-[#5C4033] mb-4">Told you. 😏</h2>
         <p class="text-[#7A5C4A] mb-8">You were not tired. See you later.</p>
-        <button
-          onclick="location.reload()"
-          class="bg-[#5C4033] text-white px-8 py-3 rounded-xl"
-        >
-          Refresh
-        </button>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button
+            id="backFromKicked"
+            aria-label="Back to start"
+            title="Back to start"
+            class="bg-[#F5EEE7] text-[#5C4033] px-6 py-3 rounded-xl border border-[#E8DCC6]"
+          >
+            ←
+          </button>
+          <button
+            onclick="location.reload()"
+            class="bg-[#5C4033] text-white px-8 py-3 rounded-xl"
+          >
+            Refresh
+          </button>
+        </div>
       </div>
 
       <!-- SCREEN 5: Quiz -->
-      <div
+      <section
         id="quiz"
-        class="hidden bg-white p-6 md:p-8 rounded-3xl shadow-xl fade-in"
+        class="hidden bg-white p-6 md:p-8 rounded-3xl shadow-xl fade-in floating-card"
+        aria-labelledby="quiz-title"
       >
+        <h2 id="quiz-title" class="sr-only">Tiredness quiz questions</h2>
         <!-- Progress Bar -->
         <div class="w-full bg-[#E8DCC6] rounded-full h-2 mb-6">
           <div
@@ -112,14 +232,15 @@
             style="width: 0%"
           ></div>
         </div>
-        <div id="questionBox"></div>
+        <div id="questionBox" aria-live="polite"></div>
         <div class="mt-4 text-right text-sm text-[#7A5C4A]">
           <span id="qCount"></span>
         </div>
-      </div>
+      </section>
 
       <!-- SCREEN 6: Certificate -->
-      <div id="certScreen" class="hidden fade-in">
+      <section id="certScreen" class="hidden fade-in floating-card" aria-labelledby="cert-title">
+        <h2 id="cert-title" class="sr-only">Certificate of tiredness</h2>
         <div class="cert-border">
           <div
             id="certificate"
@@ -153,12 +274,18 @@
             </p>
           </div>
         </div>
-        <div class="flex gap-3 mt-6">
+        <div class="flex flex-col sm:flex-row gap-3 mt-6">
           <button
             id="downloadBtn"
             class="flex-1 bg-[#5C4033] text-white py-3 rounded-xl font-semibold hover:bg-[#4A3329]"
           >
             Download PNG
+          </button>
+          <button
+            id="backFromCert"
+            class="flex-1 bg-[#F5EEE7] text-[#5C4033] py-3 rounded-xl font-semibold border border-[#E8DCC6] hover:bg-[#ede2d7]"
+          >
+            Back to quiz
           </button>
           <button
             id="restartBtn"
@@ -167,8 +294,11 @@
             Try Again
           </button>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
+    <footer class="built-by-footer" aria-label="Site built by Codeferd Digital">
+      Built by <a href="https://www.ferdinardashonibare.com" target="_blank" rel="noopener noreferrer">Codeferd Digital</a>
+    </footer>
 
     <!-- SFX -->
     <audio
@@ -180,6 +310,6 @@
       src="https://cdn.freesound.org/previews/612/612407_5674468-lq.mp3"
     ></audio>
 
-    <script src="./index.js" defer></script>
+    <script src="./index.js?cb=20260701"></script>
   </body>
 </html>
