@@ -241,15 +241,39 @@ function showCertificate() {
 }
 
 document.getElementById("downloadBtn").onclick = () => {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
   html2canvas(document.getElementById("certificate"), {
     scale: 2,
     backgroundColor: "#fffdf9",
   })
     .then((canvas) => {
-      const link = document.createElement("a");
-      link.download = `${userName.replace(/\s+/g, "_")}_Tired_Certificate.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      const filename = `${userName.replace(/\s+/g, "_")}_Tired_Certificate.png`;
+
+      if (isIOS) {
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        alert("On iOS, tap and hold the image to save it to your device.");
+        return;
+      }
+
+      canvas.toBlob((blob) => {
+        if (!blob) throw new Error("Unable to create image blob");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }, "image/png");
     })
     .catch((error) => {
       console.error("html2canvas failed:", error);

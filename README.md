@@ -62,6 +62,7 @@ Then open the local URL in your browser.
 
 - The sound effects are loaded from `freesound.org`
 - The certificate is generated using `html2canvas`
+- iOS devices use an alternate save flow: the certificate opens in a new tab, and users should tap-and-hold the image to save it
 - The app is intentionally light, cheeky, and designed for quick scrolling and tap-focused interaction
 
 ---
